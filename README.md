@@ -1,68 +1,99 @@
-# WILCS02PE KiCad Library
+# TPA2005D1DGN KiCad Library
 
 ## Overview
 
-KiCad symbol for Microchip WILCS02PE-I/100 WiFi module.
+This repository provides a KiCad symbol for the Texas Instruments **TPA2005D1DGN** Class-D audio amplifier.
 
-This library provides a cleaned and verified symbol suitable for SPI-based embedded designs.
+The symbol is designed for:
+
+* Clean schematic readability
+* Correct electrical pin configuration
+* Easy integration into embedded audio designs
 
 ---
 
 ## Features
 
-* Correct pin mapping based on datasheet
-* SPI interface clearly labeled
-* Power pins verified
-* Debug UART included
-* Simplified for practical schematic use
+* ✅ Verified pin mapping based on datasheet
+* ✅ Proper pin types (Input, Output, Power) for ERC compliance
+* ✅ Logical symbol layout for clean schematics
+* ✅ Ready for direct use in KiCad projects
 
 ---
 
-## Datasheet
+## Device Summary
 
-https://ww1.microchip.com/downloads/aemDocuments/documents/WSG/ProductDocuments/DataSheets/WILCS02IC-and-WILCS02-Family-Data-Sheet-DS70005557.pdf
-
----
-
-## SPI Mapping (Important)
-
-| Module Pin | Function |
-| ---------- | -------- |
-| SD_CMD     | SPI_CLK  |
-| SD_DATA0   | SPI_MISO |
-| SD_DATA1   | SPI_CS   |
-| SD_DATA2   | SPI_MOSI |
+* Device: TPA2005D1DGN
+* Type: Filter-free Class-D audio amplifier
+* Output: Bridge-tied load (BTL)
+* Supply: 2.5V to 5.5V
 
 ---
 
-## Usage
+## Pin Configuration
 
-- Use SPI interface pins as defined
-- Ensure proper 3.3V power supply
-- Add decoupling capacitors close to VDD pins
+| Pin | Name | Type    | Description             |
+| --- | ---- | ------- | ----------------------- |
+| 1   | SHDN | Input   | Shutdown control        |
+| 2   | NC   | Passive | No connect              |
+| 3   | IN+  | Input   | Non-inverting input     |
+| 4   | IN−  | Input   | Inverting input         |
+| 5   | VO+  | Output  | Speaker output positive |
+| 6   | VDD  | Power   | Supply voltage          |
+| 7   | GND  | Power   | Ground                  |
+| 8   | VO−  | Output  | Speaker output negative |
 
-## Notes
+---
 
-* SDIO naming in datasheet is confusing — SPI naming is used in this symbol
-* Reserved and NC pins should not be connected
-* Antenna keep-out area must be respected in PCB layout
-* Some pins marked bidirectional to simplify ERC
+## Usage Notes
+
+### Speaker Connection
+
+* Use **VO+ and VO−** directly across the speaker
+* Do **NOT** connect speaker to ground (BTL output)
+
+### Input Signal
+
+* The amplifier expects an **analog input**
+* If using PWM from a microcontroller:
+
+  * Add an **RC low-pass filter** before IN+
+
+### Power Supply
+
+* Place a **decoupling capacitor (e.g., 1µF–10µF)** close to VDD and GND
 
 ---
 
 ## Files Included
 
-* WILCS02PE.kicad_sym
+* `TPA2005D1DGN.kicad_sym` – KiCad symbol library file
 
 ---
 
-## Author
+## Installation
 
-Kadal Amutham
+1. Open KiCad
+2. Go to **Preferences → Manage Symbol Libraries**
+3. Add this `.kicad_sym` file as a global or project library
 
 ---
 
 ## License
 
-MIT License (see LICENSE file)
+This library is released under the MIT License.
+
+---
+
+## Contribution
+
+Contributions and improvements are welcome.
+
+---
+
+## Author
+
+Created by Kadal Amutham
+
+---
 
